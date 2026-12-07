@@ -61,15 +61,9 @@ temp.TimeZone = 'America/Los_Angeles';
 output.timestamp.LocalTime = temp;
 if(~isempty(app))
     output.driveStatus.mode = app.ModeDropDown.Value;
-    output.driveStatus.sineAmp_deg = app.SineAmpdegEditField.Value;
-    output.driveStatus.sinePer_s = app.SinePeriodsecEditField.Value;
     output.DUTstatus.mode = app.CtrlModeDropDown.Value;
     output.DUTstatus.torqueLimit_Nm = app.TorqueLimitSpinner.Value;
-    output.DUTstatus.control = app.ControlDropDown.Value;
-    output.DUTstatus.sineAmp_Nm = app.SineAmpNmEditField.Value;
-    output.DUTstatus.sinePer_s = app.SinePeriodsecEditField.Value;
-    output.DUTstatus.damping = app.dampingSpinner.Value;
-    output.DUTstatus.stiffness = app.stiffnessSpinner.Value;
+
 
     output.trialData.Project = app.ProjectEditField.Value;
     output.trialData.Experiment = app.ExperimentEditField.Value;

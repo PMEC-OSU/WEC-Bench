@@ -1,0 +1,1 @@
+{"project":{"name":"DriveAndDUT","platform":"TwinCAT RT (x64)","created":"2026-11-20T11:20:22"},"components":[{"name":"TcIo","type":1},{"name":"TcIoECat","type":1},{"name":"TcIoEth","type":1},{"name":"TcRTime","type":1},{"name":"TcRtsObjects","type":1}],"references":[]}
