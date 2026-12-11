@@ -218,7 +218,7 @@
         <Sm Enable="1" ControlByte="#x26" StartAddress="#x1000" DefaultSize="512" MaxSize="512" MinSize="46">MBoxOut</Sm>
         <Sm Enable="1" ControlByte="#x22" StartAddress="#x1200" DefaultSize="512" MaxSize="512" MinSize="46">MBoxIn</Sm>
         <Sm ControlByte="#x24" StartAddress="#x1400" DefaultSize="8" MaxSize="39" MinSize="0">Outputs</Sm>
-        <Sm ControlByte="#x60" StartAddress="#x1475" DefaultSize="94" MaxSize="1459" MinSize="0">Inputs</Sm>
+        <Sm ControlByte="#x60" StartAddress="#x1475" DefaultSize="129" MaxSize="1459" MinSize="0">Inputs</Sm>
         <Su>SyncUnit1</Su>
         <RxPdo Sm="2" Mandatory="true" Fixed="true">
           <Index>5632</Index>
@@ -546,37 +546,163 @@
         </TxPdo>
         <TxPdo Sm="3" Mandatory="true" Fixed="true">
           <Index>6673</Index>
-          <Name>Remote Control (Tx)</Name>
+          <Name>Powersource.out.Cycle_Check</Name>
           <Entry>
             <Index>8209</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Powersource.out.Cycle_Check_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8209</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Powersource.out.Cycle_Check_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6674</Index>
+          <Name>Powersource.out.Frequency</Name>
+          <Entry>
+            <Index>8210</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Powersource.out.Frequency_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8210</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Powersource.out.Frequency_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6675</Index>
+          <Name>Inverter.out.Cycle_interval</Name>
+          <Entry>
+            <Index>8211</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Inverter.out.Cycle_interval_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8211</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Inverter.out.Cycle_interval_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6676</Index>
+          <Name>Inverter.out.Cycle_Check</Name>
+          <Entry>
+            <Index>8212</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Inverter.out.Cycle_Check_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8212</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Inverter.out.Cycle_Check_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6677</Index>
+          <Name>Inverter.out.Frequency</Name>
+          <Entry>
+            <Index>8213</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Inverter.out.Frequency_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8213</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Inverter.out.Frequency_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6681</Index>
+          <Name>Motor.out.Frequency</Name>
+          <Entry>
+            <Index>8217</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Motor.out.Frequency_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8217</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Motor.out.Frequency_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6682</Index>
+          <Name>Motor.out.Cycle_Check</Name>
+          <Entry>
+            <Index>8218</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Motor.out.Cycle_Check_S</Name>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>8218</Index>
+            <SubIndex>2</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Motor.out.Cycle_Check_V</Name>
+            <DataType>REAL</DataType>
+          </Entry>
+        </TxPdo>
+        <TxPdo Sm="3" Mandatory="true" Fixed="true">
+          <Index>6683</Index>
+          <Name>Remote Control (Tx)</Name>
+          <Entry>
+            <Index>8219</Index>
             <SubIndex>1</SubIndex>
             <BitLen>16</BitLen>
             <Name>Command</Name>
             <DataType>UINT</DataType>
           </Entry>
           <Entry>
-            <Index>8209</Index>
+            <Index>8219</Index>
             <SubIndex>2</SubIndex>
             <BitLen>16</BitLen>
             <Name>Recorder</Name>
             <DataType>UINT</DataType>
           </Entry>
           <Entry>
-            <Index>8209</Index>
+            <Index>8219</Index>
             <SubIndex>3</SubIndex>
             <BitLen>16</BitLen>
             <Name>Channel</Name>
             <DataType>UINT</DataType>
           </Entry>
           <Entry>
-            <Index>8209</Index>
+            <Index>8219</Index>
             <SubIndex>4</SubIndex>
             <BitLen>16</BitLen>
             <Name>Value</Name>
             <DataType>UINT</DataType>
           </Entry>
           <Entry>
-            <Index>8209</Index>
+            <Index>8219</Index>
             <SubIndex>5</SubIndex>
             <BitLen>16</BitLen>
             <Name>ReturnCode</Name>
