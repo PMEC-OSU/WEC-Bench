@@ -6,7 +6,7 @@
 mdlName = bdroot;
 modelWorkspace = get_param(mdlName,'ModelWorkspace');
 % tgName = app.tgNameLabel.Text;
-tgName = 'performance3';
+tgName = 'performance4';
 
 dateDir = datestr(now,'yyyymmdd');
 timeDir = datestr(now,'HHMMss');
