@@ -39,7 +39,7 @@ open_system(mdlName);
 load_system(mdlName);
 
 eniPath = fullfile(pwd,'EtherCAT/DriveAndDUTAndPAXML.xml');
-set_param([mdlName,'/EtherCAT Init/EtherCAT Init'],'config_file',eniPath);
+set_param([mdlName,'/Initialization/EtherCAT Init'],'config_file',eniPath);
 set_param(mdlName, 'RTWVerbose','off');
 
 slbuild(mdlName)

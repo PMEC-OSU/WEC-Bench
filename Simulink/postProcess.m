@@ -62,7 +62,7 @@ output.timestamp.LocalTime = temp;
 if(~isempty(app))
     output.driveStatus.mode = app.ModeDropDown.Value;
     output.DUTstatus.mode = app.CtrlModeDropDown.Value;
-    output.DUTstatus.torqueLimit_Nm = app.TorqueLimitSpinner.Value;
+    output.DUTstatus.currentLimit_Nm = app.CurrentLimitASpinner.Value;
 
 
     output.trialData.Project = app.ProjectEditField.Value;
