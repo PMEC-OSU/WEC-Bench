@@ -60,11 +60,6 @@ temp = output.timestamp.UTCtime;
 temp.TimeZone = 'America/Los_Angeles';
 output.timestamp.LocalTime = temp;
 if(~isempty(app))
-    output.driveStatus.mode = app.ModeDropDown.Value;
-    output.DUTstatus.mode = app.CtrlModeDropDown.Value;
-    output.DUTstatus.currentLimit_Nm = app.CurrentLimitASpinner.Value;
-
-
     output.trialData.Project = app.ProjectEditField.Value;
     output.trialData.Experiment = app.ExperimentEditField.Value;
     output.trialData.TrialNumber = app.TrialSpinner.Value;

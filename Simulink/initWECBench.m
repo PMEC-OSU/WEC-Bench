@@ -17,7 +17,7 @@ rampTime = 5;
 tgName = 'performance4';
 excelFile = 'Damping_20260309.xlsx';
 
-% load('refSigs.mat')
+load('profileData.mat')
 ExcelGains = readtable(excelFile);
 ExcelGains = table2array(ExcelGains);
 ExcelLength = length(ExcelGains);
@@ -35,7 +35,7 @@ mdlVersion = mdlInfo.ModelVersion;
 disp('*** Open Simulink Model ***')
 open_system(mdlName);
 
-% set_param(mdlName,'LoadExternalInput','on');
+set_param(mdlName,'LoadExternalInput','on');
 load_system(mdlName);
 
 eniPath = fullfile(pwd,'EtherCAT/DriveAndDUTAndPAXML.xml');
