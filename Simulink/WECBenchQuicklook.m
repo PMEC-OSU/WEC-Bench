@@ -16,11 +16,11 @@ grid on
 %% controled signals
 figure("Name",'Controlled Signals')
 ax1 = subplot(2,1,1);
-plot(output.time,output.driveCommand.signal2)
+plot(output.time,output.driveCommand.vel_cmd_rpm)
 hold on
-plot(output.time,60/(2*pi)*output.DUTsignals.vel_radpers)
 plot(output.time,output.motor.n_rpm)
-legend('commanded','DUT encoder','torque sensor')
+plot(output.time,60/(2*pi)*output.DUTsignals.vel_radpers)
+legend('commanded','torque sensor','DUT encoder')
 ylabel('v (RPM)')
 grid on
 
