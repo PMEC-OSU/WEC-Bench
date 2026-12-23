@@ -11,36 +11,54 @@ legend('drive bus','DUT reported bus','sensor bus')
 title('Bus Voltages')
 xlabel('time (s)')
 ylabel('Bus Voltage (V)')
+grid on
 
-%% control parameters
-figure("Name",'Control Signals')
-subplot(2,1,1)
-plot(output.time,squeeze(output.DUTsignals.pos_rad))
+%% controled signals
+figure("Name",'Controlled Signals')
+ax1 = subplot(2,1,1);
+plot(output.time,output.driveCommand.signal2)
 hold on
-plot(output.time,squeeze(output.DUTfeedback.pos_rad_fbk))
-legend('measured','filtered')
-ylabel('\theta (rad)')
-subplot(2,1,2)
-plot(output.time,squeeze(output.DUTsignals.vel_radpers))
+plot(output.time,60/(2*pi)*output.DUTsignals.vel_radpers)
+plot(output.time,output.motor.n_rpm)
+legend('commanded','DUT encoder','torque sensor')
+ylabel('v (RPM)')
+
+ax2 = subplot(2,1,2);
+plot(output.time,output.DUTcommand.current_cmd_A)
 hold on
-plot(output.time,squeeze(output.DUTfeedback.vel_radpers_fbk))
-legend('measured','filtered')
-ylabel('\omega (rad/s)')
+plot(output.time,output.DUTsignals.current_A)
+legend('commanded','DUT drive')
+ylabel('I (A)')
+linkaxes([ax1, ax2],'x')
+
+%% Drive status
+figure('Name','Drive Status')
+ax1 = subplot(2,1,1);
+plot(output.time,output.DUTstatus.DUTctrlWord);
+legend('DUTctrlWord')
+grid on
+ylabel('code')
+ax2 = subplot(2,1,2);
+plot(output.time,output.DUTstatus.DUTstatus);
+legend('DUTstatus')
+grid on
+ylabel('code')
+linkaxes([ax1, ax2],'x');
 
 %% power plot
 
-figure('Name','Power (W)')
-yyaxis left
-plot(output.time,output.DUTsignals.mechPower_W)
-xlabel('time (s)')
-ylabel('Power (W)')
-grid on
-yyaxis right
-plot(output.time,output.DUTfeedback.damping_Npermpers)
-hold on
-plot(output.time,output.DUTfeedback.stiffness_Nperm)
-
-legend('Power','Damping','Stiffness')
+% figure('Name','Power (W)')
+% yyaxis left
+% plot(output.time,output.DUTsignals.mechPower_W)
+% xlabel('time (s)')
+% ylabel('Power (W)')
+% grid on
+% yyaxis right
+% plot(output.time,output.DUTfeedback.damping_Npermpers)
+% hold on
+% plot(output.time,output.DUTfeedback.stiffness_Nperm)
+% 
+% legend('Power','Damping','Stiffness')
 
 % %% Drive signals
 % 
