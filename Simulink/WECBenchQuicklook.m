@@ -6,8 +6,7 @@ figure("Name",'Bus Voltages (V)')
 plot(output.time,output.driveSignals.DClink_drv_V)
 hold on
 plot(output.time,output.DUTsignals.busVoltage_V)
-% plot(output.time,output.DUTsensors.DUTbusVoltage_V)
-legend('drive bus','DUT reported bus','sensor bus')
+legend('drive bus','DUT reported bus')
 title('Bus Voltages')
 xlabel('time (s)')
 ylabel('Bus Voltage (V)')
@@ -20,7 +19,8 @@ plot(output.time,output.driveCommand.vel_cmd_rpm)
 hold on
 plot(output.time,output.motor.n_rpm)
 plot(output.time,60/(2*pi)*output.DUTsignals.vel_radpers)
-legend('commanded','torque sensor','DUT encoder')
+plot(output.time,-output.driveSignals.vel_drv_rpm)
+legend('commanded','torque sensor','DUT encoder','drive encoder')
 ylabel('v (RPM)')
 grid on
 
