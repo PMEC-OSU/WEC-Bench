@@ -3,6 +3,9 @@ clear; clc; close all;
 addpath(genpath('utils'));
 addpath(genpath('ExcelGains'));
 
+%% choose profile data to load
+load('Q1_profile.mat')
+
 numPeriods = 10;
 wavePeriod = 6.00;
 GainTstep = numPeriods*wavePeriod;
@@ -17,7 +20,8 @@ rampTime = 5;
 tgName = 'performance4';
 excelFile = 'Damping_20260309.xlsx';
 
-load('profileData.mat')
+
+
 ExcelGains = readtable(excelFile);
 ExcelGains = table2array(ExcelGains);
 ExcelLength = length(ExcelGains);
