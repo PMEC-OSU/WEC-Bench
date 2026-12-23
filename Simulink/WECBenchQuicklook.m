@@ -22,6 +22,7 @@ plot(output.time,60/(2*pi)*output.DUTsignals.vel_radpers)
 plot(output.time,output.motor.n_rpm)
 legend('commanded','DUT encoder','torque sensor')
 ylabel('v (RPM)')
+grid on
 
 ax2 = subplot(2,1,2);
 plot(output.time,output.DUTcommand.current_cmd_A)
@@ -29,6 +30,7 @@ hold on
 plot(output.time,output.DUTsignals.current_A)
 legend('commanded','DUT drive')
 ylabel('I (A)')
+grid on
 linkaxes([ax1, ax2],'x')
 
 %% Drive status

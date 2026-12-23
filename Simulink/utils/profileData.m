@@ -1,14 +1,49 @@
 clear; clc; close all
 
-%% current profife
+%% Full input parameters
+input.dt = 0.001;  % sample period
+input.step_duration = 30; % seconds
+input.current_step_values = (-5:0.5:5)';
+input.velocity_step_values = (-140:28:140)';
+input.eCATInitTime = 10;
+input.rampDuration = 5;
+input.transition_time = 3;
 
-dt = 0.001;  % sample period
-step_duration = 30; % seconds
-current_step_values = (-5:0.5:5)';
-velocity_step_values = (-140:28:140)';
-eCATInitTime = 10;
-rampDuration = 5;
-transition_time = 3;
+
+%% Q1
+input.name = 'Q1_profile';
+input.current_step_values = (0:.5:5)';
+input.velocity_step_values = (0:28:140)';
+generate_profiles(input)
+
+%% Q2
+input.name = 'Q2_profile';
+input.current_step_values = (0:-.5:-5)';
+input.velocity_step_values = (0:28:140)';
+generate_profiles(input)
+
+%% Q3
+input.name = 'Q3_profile';
+input.current_step_values = (0:-.5:-5)';
+input.velocity_step_values = (0:-28:-140)';
+generate_profiles(input)
+
+%% Q4
+input.name = 'Q4_profile';
+input.current_step_values = (0:.5:5)';
+input.velocity_step_values = (0:-28:-140)';
+generate_profiles(input)
+
+function generate_profiles(input)
+
+dt = input.dt;
+step_duration = input.step_duration;
+current_step_values = input.current_step_values;
+velocity_step_values = input.velocity_step_values;
+eCATInitTime = input.eCATInitTime;
+rampDuration = input.rampDuration;
+transition_time = input.transition_time;
+name = input.name;
 
 % ethercat intialization wait time
 zero_data = zeros(eCATInitTime./dt,1);
@@ -48,7 +83,10 @@ t_cur_trans = (0:dt:length(cur_trans)*dt-dt)';
 
 % repeat for number of velocity values
 current_steps = repmat(cur_trans,length(velocity_step_values),1);
+final_ramp_down = (current_step_values(end) * -smoothramp(0,rampDuration,init_t_ramp) + current_step_values(end))';
+current_steps((end-length(final_ramp_down)+1:end)-rampDuration/dt) = final_ramp_down;
 current_steps(end-rampDuration/dt:end) = zeros(length(current_steps(end-rampDuration/dt:end)),1);
+
 t_current = (0:dt:length(current_steps)*dt-dt)';
 
 current = [zero_data ; init_current_ramp ; current_steps];
@@ -57,7 +95,7 @@ time = (0:dt:length(current)*dt-dt)';
 
 current_profile = timetable(seconds(time),current);
 velocity_profile = timetable(seconds(time),velocity);
-save('utils\profileData.mat','current_profile','velocity_profile')
+save(['utils\',name,'.mat'],'current_profile','velocity_profile')
 
 dd_current = gradient(gradient(current,time),time);
 dd_velocity = gradient(gradient(velocity,time),time);
@@ -110,9 +148,11 @@ xlim([0 100])
 
 sgtitle('WEC-Bench Profile Signals')
 
-function y = smoothramp(edge0,edge1,x)
-    t = min(max((x-edge0) ./ (edge1 - edge0), 0), 1);
+end
 
-    y = t.^2 .* (3 - 2 .* t);
+function y = smoothramp(edge0,edge1,x)
+t = min(max((x-edge0) ./ (edge1 - edge0), 0), 1);
+
+y = t.^2 .* (3 - 2 .* t);
 end
 
