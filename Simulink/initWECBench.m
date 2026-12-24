@@ -4,7 +4,7 @@ addpath(genpath('utils'));
 addpath(genpath('ExcelGains'));
 
 %% choose profile data to load
-load('Q1_profile.mat')
+load('Q4_profile.mat')
 
 numPeriods = 10;
 wavePeriod = 6.00;
@@ -19,8 +19,6 @@ sprocketPitchRadius = 0.0636651; % sprocket teeth 50 from datasheet
 rampTime = 5;
 tgName = 'performance4';
 excelFile = 'Damping_20260309.xlsx';
-
-
 
 ExcelGains = readtable(excelFile);
 ExcelGains = table2array(ExcelGains);
